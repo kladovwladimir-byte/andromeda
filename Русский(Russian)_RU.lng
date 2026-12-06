@@ -339,3 +339,7 @@ Inverted_over=Инвертированной
 With_last_spiral=С последней спиралью
 Only_overlay=Только подложка
 Sat_protected=Спутики защищены от изменений
+[{Scenario_control}]
+Extract_RU=Extract Russian subtitles
+Extract_en=Extract English subtitles
+no_text_to_copy=There are no text to copy!

@@ -217,6 +217,10 @@ Inverted_over=Inverted
 With_last_spiral=With last spiral
 Only_overlay=Only overlay
 Sat_protected=Satellites protected
+[{Scenario_control}]
+Extract_RU=Extract Russian subtitles
+Extract_en=Extract English subtitles
+no_text_to_copy=There are no text to copy!
 [{Long_operation}]
 Started=A long operation is started...
 Pause1=Pause

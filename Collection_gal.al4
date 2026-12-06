@@ -560,6 +560,8 @@ METHOD Load_collection(STR Coll|ection_file) :
 	LIKE click .................. 'check__changed'
     List.Clear
     Main_.Dots_1[].Clear
+    -------------------- 'form scenario: hide'
+    Scenario.Hide
     -------------------- 'clear cached images'
     Cache_img[].Clear
     Cache_stamps[].Clear

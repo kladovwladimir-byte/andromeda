@@ -4,7 +4,7 @@ CLASS {Scenario|_control},
 UNTESTED, INFINITE, BITWISE:
 
 IMPORT {Form_common}, {Main_plasma_tides}, {Collection_gal}, {Satellite_param} .
-IMPORT: {Jpeg}, {Png} .
+IMPORT: {Jpeg}, {Png}, {Localize_str} .
 IMPORT: {{Visual}}, {{Standard}}, {{Files}} .
 
 
@@ -239,12 +239,15 @@ OVERRIDE resize :
 OVERRIDE closing ==> {Form}.{action} :
 	RESULT = 'DECLINE'
 	Hide 
+	.
+	
+OVERRIDE Hide :
 	Finished = TRUE
 	Recording = FALSE
 	Play.Set_fill(GRAY)
 	Record.Set_fill(GRAY)
 	Stop.Set_fill(GRAY)
-	.
+    BASE .
 	
 
 METHOD search_next(BOOL from_start|_of_selection) :
@@ -339,7 +342,11 @@ OVERRIDE click :
 	""	End
 
 	""	Item(	"EXTRACT_RU",
-				"Extract Russian subtitles"
+				"Extract Russian subtitles"._Extract_RU
+		)
+
+	""	Item(	"EXTRACT_EN",
+				"Extract English subtitles"._Extract_en
 		))
 
 
@@ -487,7 +494,8 @@ OVERRIDE menu_item :
     	----------------------------
     ["LANG_RU"]: Language = "ru"
     	LIKE ....................... 'save language'
-    ["EXTRACT_RU"]: extract_russian_subtitles
+    ["EXTRACT_RU"]: extract_subtitles("R", "ru")
+    ["EXTRACT_EN"]: extract_subtitles("E", "en")
     ["FORMAT_PNG"]: video_ext = ".png"
     ["FORMAT_JPG"]: video_ext = ".jpg"
     ["SIZE_640x360"]: Satell.Screenshot_scale = -360
@@ -496,7 +504,9 @@ OVERRIDE menu_item :
     ["SIZE_1920x1080"]: Satell.Screenshot_scale = -1080
     ["RATE_24"]: Frame_rate = 24
     ["RATE_25"]: Frame_rate = 25
+    ["RATE_20"]: Frame_rate = 20
     ["RATE_15"]: Frame_rate = 15
+    ["RATE_12"]: Frame_rate = 12                 
     ["RATE_10"]: Frame_rate = 10
     ["RATE_5"]: Frame_rate = 5
     ["ADD_GOTO"]:
@@ -2291,10 +2301,22 @@ OVERRIDE mouse_down :
 		Frame_rate==25
 		)
 
+	""	Item(	"RATE_20",
+				"20 fr/sec"
+		).Checked(
+		Frame_rate==20
+		)
+
 	""	Item(	"RATE_15",
 				"15 fr/sec"
 		).Checked(
 		Frame_rate==15
+		)
+
+	""	Item(	"RATE_12",
+				"12 fr/sec"
+		).Checked(
+		Frame_rate==12
 		)
 
 	""	Item(	"RATE_10",
@@ -2457,20 +2479,20 @@ OVERRIDE disabled ==> BOOL :
     
 INT Progress_color = LIME
 
-METHOD extract_russian_subtitles :
+METHOD extract_subtitles(STR Command|_E_R, STR Lang|uage_parameter) :
 	STR lines|_of_text[].Split(Memo_commands.Text, #NL)
 	FOR t IN lines[] :
 	    CASE t.Lower.[0] ?
 	    ["s"]:
-	         STR line|_extracted = t.After("ru=") 
-	    ["r"]:
-	        CASE t.Upper.Starting("R ") ? line = t.After(" ").Trim 
+	         STR line|_extracted = t.After(Lang "=") 
+	    ["r", "e"]:
+	        CASE t.Upper.Starting(Command " ") ? line = t.After(" ").Trim 
 	        ELSE line = t.[1 TO *].Trim ;
 	    ELSE CONTINUE t ;
 	    CASE line == "" ? CONTINUE t ;
 	    STR ru|ssian_text = _ line #NL     
 	;
-	CASE ru=="" ? message("No Russian text to copy!") 
+	CASE ru=="" ? message("There are no text to copy!"._no_text_to_copy) 
 	ELSE Text_to_clipboard(ru) ; .
 
 END

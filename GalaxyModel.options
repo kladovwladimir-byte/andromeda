@@ -35,6 +35,7 @@ Main_plasma_tides.al4
 /$NOLONGOP
 #/$FRAMEWORK=4.8
 /$FRAMEWORK=4.5.1
+/$x64
 
 ################################################################
 [Delphi_vcl]
